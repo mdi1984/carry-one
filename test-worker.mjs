@@ -1,12 +1,17 @@
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 const { unstable_dev }=createRequire(import.meta.url)(process.argv[2]||"wrangler");
 const mf=await unstable_dev("worker.mjs",{local:true,persist:false,ip:"127.0.0.1",port:0,experimental:{disableExperimentalWarning:true}});
 try {
  const origin="http://127.0.0.1:"+mf.port;
  const home=await fetch(origin+"/");
  assert.equal(home.status,200);
- assert.match(await home.text(),/function dailyBoard/);
+ const html=await home.text();
+ assert.match(html,/function dailyBoard/);
+ const favicon=html.match(/<link rel="icon"[^>]+href="data:image\/svg\+xml,([^"]+)"/);
+ assert.ok(favicon, "Missing inline favicon");
+ assert.equal(decodeURIComponent(favicon[1]),readFileSync("docs/coin.svg","utf8").trim());
  const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const request=(data,from=origin)=>fetch(origin+"/api/daily",data?{method:"POST",headers:{Origin:from,"Content-Type":"application/json"},body:JSON.stringify(data)}:{});
  assert.deepEqual(await (await request()).json(),{day,rows:[]});
