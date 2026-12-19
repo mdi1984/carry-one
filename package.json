@@ -1,0 +1,13 @@
+{
+  "name": "carry-one",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node prepare.mjs",
+    "test": "node test-game.mjs && node test-worker.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.160.0"
+  }
+}

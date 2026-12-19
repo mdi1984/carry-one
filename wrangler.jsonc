@@ -1,0 +1,30 @@
+{
+  "name": "carry-one",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SCORES",
+        "class_name": "DailyScores"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "DailyScores"
+      ]
+    }
+  ],
+  "build": {
+    "command": "node prepare.mjs"
+  }
+}
