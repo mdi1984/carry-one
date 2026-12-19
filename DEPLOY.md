@@ -16,8 +16,8 @@ Edit `carry-one.html` to change the game. Wrangler runs `prepare.mjs` to create 
 2. Run `npx.cmd wrangler@4.160.0 login` and choose the Cloudflare account with your active domain.
 3. Check that the Worker name `carry-one` is available in your account. If an unrelated Worker already uses it, change `name` in `wrangler.jsonc` before deployment.
 4. Run `npx.cmd wrangler@4.160.0 deploy`. The build copies the game into `public/index.html`. The first deployment provisions a SQLite-backed Durable Object for score totals. Only the contents of `public` are published as static files.
-5. In Cloudflare, open **Workers & Pages → your Worker → Settings → Domains & Routes → Add → Custom Domain**. Choose an unused subdomain such as `carry.example.com` and confirm. Cloudflare creates the DNS record and provisions HTTPS.
-6. Visit your chosen address, open Daily, and check Daily leaderboard. Share a score only if you want to add an entry. Use that same address for future play. Saved puzzles reside in browser storage, separately for the local file, the workers.dev address and your custom domain.
+5. Wrangler manages the custom domain `carry-one.mdietrich.at`. Cloudflare creates its DNS record and provisions HTTPS.
+6. Visit [Carry One](https://carry-one.mdietrich.at), open Daily, and check Daily leaderboard. Share a score only if you want to add an entry. Use that same address for future play. Saved puzzles reside in browser storage, separately for the local file, the workers.dev address and your custom domain.
 
 For updates, edit the original HTML or Worker, then repeat the deploy command. Keep unrelated files out of `public`. To test the build without publishing, add `--dry-run` to the deploy command. To test the local API, install the tested Wrangler version with `npm.cmd install --no-save wrangler@4.160.0` and run `node test-worker.mjs`.
 

@@ -1,6 +1,10 @@
 {
   "name": "carry-one",
   "main": "worker.mjs",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "carry-one.mdietrich.at", "custom_domain": true }
+  ],
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./public"
